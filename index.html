@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrestPet - Premium Pet Care Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5e35b1;
+            --primary-light: #7e57c2;
+            --secondary: #ff7043;
+            --accent: #ff4081;
+            --dark: #4527a0;
+            --light: #f5f7ff;
+            --light-text: #ffffff;
+            --dark-text: #333344;
+            --gradient: linear-gradient(135deg, var(--primary), var(--primary-light));
+            --gradient-reverse: linear-gradient(135deg, var(--primary-light), var(--primary));
+            --gradient-accent: linear-gradient(135deg, var(--accent), #ff6b93);
+            --border-radius: 20px;
+            --box-shadow: 0 15px 40px rgba(94, 53, 177, 0.2);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark-text);
+            background-color: var(--light);
+            overflow-x: hidden;
+            background: url('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?q=80&w=3000') center/cover no-repeat fixed;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(94, 53, 177, 0.85) 0%, rgba(126, 87, 194, 0.9) 100%);
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo i {
+            font-size: 2.4rem;
+            color: #ffd166;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links a:hover::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+            cursor: pointer;
+            font-size: 1.1rem;
+            border: none;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 64, 129, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 64, 129, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-text {
+            flex: 1;
+            color: white;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(120deg, #ffd166, #ff9e6d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .btn-large {
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255, 255, 255, 0.4);
+        }
+
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .pet-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            transform: rotate3d(0.5, 1, 0, 15deg);
+            transform-style: preserve-3d;
+        }
+
+        .pet-card {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            height: 300px;
+            position: relative;
+        }
+
+        .pet-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+        }
+
+        .pet-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .pet-card:nth-child(1) {
+            transform: translateZ(20px);
+        }
+
+        .pet-card:nth-child(2) {
+            transform: translateZ(40px) translateY(-30px);
+        }
+
+        .pet-card:nth-child(3) {
+            transform: translateZ(60px) translateY(-60px);
+        }
+
+        .pet-card:nth-child(4) {
+            transform: translateZ(80px) translateY(-90px);
+        }
+
+        /* Features Section */
+        .section {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .section-title p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 25px 60px rgba(94, 53, 177, 0.35);
+        }
+
+        .feature-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            font-size: 2.8rem;
+            box-shadow: 0 10px 30px rgba(94, 53, 177, 0.4);
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .feature-card p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+        }
+
+        /* Savings Section */
+        .savings {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(5px);
+            padding: 100px 0;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin: 50px 0;
+        }
+
+        .savings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .savings-content {
+            flex: 1;
+            min-width: 300px;
+            color: white;
+        }
+
+        .savings-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .savings-content p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .savings-cards {
+            flex: 1;
+            min-width: 300px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .savings-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            border-left: 4px solid var(--accent);
+        }
+
+        .savings-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .price-comparison {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+
+        .new-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .discount-badge {
+            background: #e8f7f0;
+            color: #0a8754;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* AI Assistants Section */
+        .ai-section {
+            background: linear-gradient(135deg, var(--secondary) 0%, #560bad 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .ai-section .section-title h2,
+        .ai-section .section-title p {
+            color: white;
+        }
+
+        .ai-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .ai-card {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .ai-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-card h3 i {
+            color: #ffd166;
+        }
+
+        .ai-features {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .ai-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .ai-features li i {
+            color: #90e0ef;
+            margin-top: 5px;
+        }
+
+        /* Chatbot Section */
+        .chat-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 100px 0;
+            margin: 100px 0;
+        }
+
+        .chat-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-header {
+            padding: 25px;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-header i {
+            font-size: 1.8rem;
+        }
+
+        .chat-status {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .chat-messages {
+            height: 400px;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 15px 20px;
+            border-radius: 18px;
+            position: relative;
+        }
+
+        .bot-message {
+            background: #f0f4ff;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input-container {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .send-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .send-button:hover {
+            background: var(--dark);
+            transform: scale(1.05);
+        }
+
+        .suggested-questions {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-chip {
+            background: #f0f4ff;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .question-chip:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        /* Appointment Section */
+        .appointment {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 100px 0;
+            margin: 100px 0;
+        }
+
+        .appointment-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            color: white;
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            z-index: 2;
+            position: relative;
+        }
+
+        .step.active .step-number {
+            background: var(--gradient-accent);
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 64, 129, 0.2);
+        }
+
+        .form-actions {
+            grid-column: span 2;
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--gradient);
+            text-align: center;
+            padding: 120px 0;
+            color: white;
+            border-radius: var(--border-radius);
+            position: relative;
+            overflow: hidden;
+            margin: 100px 0;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=2969') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .cta p {
+            font-size: 1.5rem;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .cta .btn-large {
+            background: white;
+            color: var(--primary);
+            font-weight: 700;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            padding: 22px 60px;
+            font-size: 1.4rem;
+        }
+
+        .cta .btn-large:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            padding: 100px 0 50px;
+            backdrop-filter: blur(5px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a i {
+            width: 25px;
+            color: var(--accent);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.3rem;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-text {
+                text-align: center;
+                margin-bottom: 80px;
+            }
+            
+            .hero-text h1 {
+                font-size: 3.8rem;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+            }
+            
+            .savings-container {
+                flex-direction: column;
+            }
+            
+            .ai-container {
+                flex-direction: column;
+            }
+            
+            .booking-steps {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .step:not(:last-child)::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-text h1 {
+                font-size: 3.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .cta h2 {
+                font-size: 3rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-text p {
+                font-size: 1.2rem;
+            }
+            
+            .btn-large {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title p {
+                font-size: 1.1rem;
+            }
+            
+            .cta h2 {
+                font-size: 2.5rem;
+            }
+            
+            .cta p {
+                font-size: 1.2rem;
+            }
+            
+            .auth-buttons .btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .pet-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-paw"></i>
+                CrestPet
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#savings">Savings</a>
+                <a href="#ai-assistant">AI Assistant</a>
+                <a href="#appointment">Appointments</a>
+                <a href="#testimonials">Testimonials</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline">Sign In</a>
+                <a href="#" class="btn btn-primary">Start Free Trial</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Pet Care Without <span>the Stress</span></h1>
+                    <p>Crest Advisory Group offers 24/7 AI veterinary support, instant appointments, and up to 80% savings on pet care. Revolutionizing how you care for your furry family.</p>
+                    <div class="hero-btns">
+                        <a href="#appointment" class="btn btn-large btn-secondary">Book Appointment</a>
+                        <a href="#ai-assistant" class="btn btn-large btn-outline">Chat with AI</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="pet-gallery">
+                        <div class="pet-card">
+                            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=2940" alt="Golden Retriever">
+                        </div>
+                        <div class="pet-card">
+                            <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=2940" alt="Cat">
+                        </div>
+                        <div class="pet-card">
+                            <img src="https://images.unsplash.com/photo-1583511655826-05700d52f4d9?q=80&w=2788" alt="Dog with owner">
+                        </div>
+                        <div class="pet-card">
+                            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=2874" alt="German Shepherd">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Everything Your Pet Deserves</h2>
+                <p>Premium care through innovative technology and compassionate service</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <h3>24/7 Emergency Help</h3>
+                    <p>Instant AI veterinary guidance when you need it most. Know when it's truly an emergency.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h3>Massive Savings</h3>
+                    <p>Dynamic pricing model that saves you up to 80% on veterinary care. No membership fees.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Health Tracking</h3>
+                    <p>AI-powered tracking for medications, appointments, and health trends. All in one place.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Savings Section -->
+    <section class="savings" id="savings">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dramatic Savings on Pet Care</h2>
+                <p>Our dynamic pricing model delivers real savings without compromise</p>
+            </div>
+            <div class="savings-container">
+                <div class="savings-content">
+                    <h2>Vet bills destroying your budget?</h2>
+                    <p>Join Crest Advisory Group Network and save up to 80% on veterinary care with our dynamic pricing model.</p>
+                    <a href="#" class="btn btn-primary">Start Free Trial & Save</a>
+                    
+                    <div class="savings-points" style="margin-top: 40px;">
+                        <div style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px;">
+                            <i class="fas fa-check-circle" style="color: var(--accent); font-size: 1.5rem;"></i>
+                            <div>
+                                <h3>Up to 80% Off Regular Prices</h3>
+                                <p>Dynamic pricing based on clinic availability</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px;">
+                            <i class="fas fa-check-circle" style="color: var(--accent); font-size: 1.5rem;"></i>
+                            <div>
+                                <h3>100+ Partner Clinics</h3>
+                                <p>Growing network across the country</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px;">
+                            <i class="fas fa-check-circle" style="color: var(--accent); font-size: 1.5rem;"></i>
+                            <div>
+                                <h3>No Membership Fees</h3>
+                                <p>Free to join, save immediately</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="savings-cards">
+                    <div class="savings-card">
+                        <h3>Dental Cleaning</h3>
+                        <div class="price-comparison">
+                            <div class="old-price">$420</div>
+                            <div class="new-price">$84</div>
+                        </div>
+                        <div class="discount-badge">80% OFF</div>
+                    </div>
+                    <div class="savings-card">
+                        <h3>Wellness Exam</h3>
+                        <div class="price-comparison">
+                            <div class="old-price">$200</div>
+                            <div class="new-price">$60</div>
+                        </div>
+                        <div class="discount-badge">70% OFF</div>
+                    </div>
+                    <div class="savings-card">
+                        <h3>Vaccinations</h3>
+                        <div class="price-comparison">
+                            <div class="old-price">$150</div>
+                            <div class="new-price">$45</div>
+                        </div>
+                        <div class="discount-badge">70% OFF</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistants Section -->
+    <section class="ai-section" id="ai-assistant">
+        <div class="container">
+            <div class="section-title">
+                <h2>Two Powerful AI Assistants</h2>
+                <p>Complete pet care coverage through web, mobile, and video</p>
+            </div>
+            <div class="ai-container">
+                <div class="ai-card">
+                    <h3><i class="fas fa-video"></i> AI Video Veterinarian</h3>
+                    <p>Our AI can see and analyze your pet through video calls and photos</p>
+                    <ul class="ai-features">
+                        <li><i class="fas fa-check"></i> Visual symptom assessment in real-time</li>
+                        <li><i class="fas fa-check"></i> ToothScan™ - AI dental health analysis</li>
+                        <li><i class="fas fa-check"></i> Peoplecan™ - digestive health insights</li>
+                        <li><i class="fas fa-check"></i> Check eyes, ears, skin condition visually</li>
+                    </ul>
+                </div>
+                <div class="ai-card">
+                    <h3><i class="fas fa-robot"></i> Dr. Paw AI</h3>
+                    <p>Web & App Assistant for all your pet care needs</p>
+                    <ul class="ai-features">
+                        <li><i class="fas fa-check"></i> 24/7 veterinary advice and triage</li>
+                        <li><i class="fas fa-check"></i> Live video consultations with AI vet</li>
+                        <li><i class="fas fa-check"></i> Symptom analysis with photo support</li>
+                        <li><i class="fas fa-check"></i> Medication reminders and tracking</li>
+                        <li><i class="fas fa-check"></i> Retrieval records from past vets</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chat Section -->
+    <section class="chat-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Chat with Dr. Paw AI</h2>
+                <p>Get instant answers to your pet health questions anytime, anywhere</p>
+            </div>
+            <div class="chat-container">
+                <div class="chat-header">
+                    <i class="fas fa-robot"></i>
+                    <div>
+                        <h3>Dr. Paw AI Assistant</h3>
+                        <div class="chat-status">Online - Ready to help</div>
+                    </div>
+                </div>
+                <div class="chat-messages">
+                    <div class="message bot-message">
+                        Hello! I'm Dr. Paw, your AI vet assistant. I can help with:
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Pet health questions</li>
+                            <li>Emergency guidance</li>
+                            <li>Medication reminders</li>
+                            <li>Appointment booking</li>
+                            <li>Symptom analysis</li>
+                        </ul>
+                        What's on your mind today?
+                    </div>
+                </div>
+                <div class="suggested-questions">
+                    <div class="question-chip">What features do you have?</div>
+                    <div class="question-chip">How can I save on vet bills?</div>
+                    <div class="question-chip">Can AI diagnose my pet?</div>
+                    <div class="question-chip">How do I book an appointment?</div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" placeholder="Ask any pet health question...">
+                    <button class="send-button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section class="appointment" id="appointment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book an Appointment in Seconds</h2>
+                <p>Seamless scheduling with our network of partner clinics</p>
+            </div>
+            <div class="appointment-container">
+                <div class="booking-steps">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <h4>Select Service</h4>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Choose Clinic</h4>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Pick Time</h4>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h4>Confirm</h4>
+                    </div>
+                </div>
+                
+                <div class="booking-form">
+                    <div class="form-group">
+                        <label for="service">Service Type</label>
+                        <select id="service" class="form-control">
+                            <option>Wellness Exam</option>
+                            <option>Vaccinations</option>
+                            <option>Dental Cleaning</option>
+                            <option>Emergency Visit</option>
+                            <option>Surgery Consultation</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pet">Select Pet</label>
+                        <select id="pet" class="form-control">
+                            <option>Buddy (Golden Retriever)</option>
+                            <option>Whiskers (Siamese Cat)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" class="form-control" placeholder="Enter your location">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" class="form-control">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-primary btn-large">Find Available Clinics</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Start Your Free Trial Today</h2>
+                <p>Join thousands of pet parents who've discovered stress-free pet care</p>
+                <a href="#" class="btn btn-large">Start Free Trial - No Card Required</a>
+                <div style="margin-top: 30px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.9);">
+                    <p><i class="fas fa-check"></i> Instant access to Dr. Paw & Marcia AI</p>
+                    <p><i class="fas fa-check"></i> Cancel anytime</p>
+                    <p><i class="fas fa-check"></i> HIPAA compliant</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>CrestPet</h3>
+                    <p>Making pet care affordable, accessible, and stress-free through innovative AI technology.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Features</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-robot"></i> AI Veterinary Support</a></li>
+                        <li><a href="#"><i class="fas fa-tags"></i> Dynamic Pricing</a></li>
+                        <li><a href="#"><i class="fas fa-heartbeat"></i> Health Tracking</a></li>
+                        <li><a href="#"><i class="fas fa-bell"></i> Medication Reminders</a></li>
+                        <li><a href="#"><i class="fas fa-paw"></i> Multi-Pet Management</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-info-circle"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-briefcase"></i> Careers</a></li>
+                        <li><a href="#"><i class="fas fa-newspaper"></i> Press</a></li>
+                        <li><a href="#"><i class="fas fa-blog"></i> Blog</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-lock"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-cookie-bite"></i> Cookie Policy</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> HIPAA Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 Crest Advisory Group LLC. All rights reserved.</p>
+                <p>Taking care of your furry friends</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation for hero pet gallery
+        document.addEventListener('DOMContentLoaded', function() {
+            const petCards = document.querySelectorAll('.pet-card');
+            
+            // Initial animation
+            setTimeout(() => {
+                petCards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.transform = 'translateY(0) rotate(0)';
+                    }, 200 * index);
+                });
+            }, 500);
+            
+            // Parallax effect
+            window.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+                
+                document.querySelector('.pet-gallery').style.transform = 
+                    `rotate3d(0.5, 1, 0, 15deg) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+            
+            // Scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.feature-card, .savings-card, .ai-card').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+            
+            // Chat functionality
+            const chatInput = document.querySelector('.chat-input');
+            const sendButton = document.querySelector('.send-button');
+            const chatMessages = document.querySelector('.chat-messages');
+            const questionChips = document.querySelectorAll('.question-chip');
+            
+            function addMessage(message, sender) {
+                const messageElement = document.createElement('div');
+                messageElement.classList.add('message');
+                messageElement.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+                messageElement.textContent = message;
+                chatMessages.appendChild(messageElement);
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function generateAIResponse(message) {
+                const lowerMessage = message.toLowerCase();
+                
+                if (lowerMessage.includes('feature') || lowerMessage.includes('what can you do')) {
+                    return "I can help with: 24/7 pet health advice, emergency guidance, symptom analysis, medication reminders, appointment booking, and health tracking. How can I assist you today?";
+                }
+                
+                if (lowerMessage.includes('save') || lowerMessage.includes('discount') || lowerMessage.includes('cost')) {
+                    return "CrestPet offers up to 80% savings on vet care through our dynamic pricing network. When you book appointments through our platform, you get access to special pricing at our 100+ partner clinics with no membership fees!";
+                }
+                
+                if (lowerMessage.includes('diagnose') || lowerMessage.includes('symptom')) {
+                    return "I can help analyze symptoms and provide guidance, but please note I'm an AI assistant and not a replacement for professional veterinary care. For serious symptoms like vomiting, difficulty breathing, or injuries, I recommend contacting a veterinarian immediately.";
+                }
+                
+                if (lowerMessage.includes('appointment') || lowerMessage.includes('book')) {
+                    return "To book an appointment: 1) Go to your dashboard 2) Click 'Appointments' 3) Choose a clinic and time 4) Confirm your booking. I can also book it for you if you'd like!";
+                }
+                
+                if (lowerMessage.includes('emergency')) {
+                    return "If this is an emergency, please contact your nearest vet clinic immediately. For guidance, I can help assess symptoms. Can you tell me more about what's happening with your pet?";
+                }
+                
+                if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+                    return "Hello! How can I help you and your pet today?";
+                }
+                
+                // Default response
+                return "Thanks for your question! I'm here to help with all your pet care needs. For more specific guidance, could you provide additional details about your concern?";
+            }
+            
+            // Send button event
+            sendButton.addEventListener('click', function() {
+                if (chatInput.value.trim() !== '') {
+                    addMessage(chatInput.value, 'user');
+                    
+                    // Simulate AI response after a short delay
+                    setTimeout(() => {
+                        const response = generateAIResponse(chatInput.value);
+                        addMessage(response, 'bot');
+                    }, 1000);
+                    
+                    chatInput.value = '';
+                }
+            });
+            
+            // Enter key event
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendButton.click();
+                }
+            });
+            
+            // Suggested questions
+            questionChips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    chatInput.value = this.textContent;
+                    sendButton.click();
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
